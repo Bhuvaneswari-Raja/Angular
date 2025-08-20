@@ -1,9 +1,13 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { Book } from '../book.model';
+import { Book } from './book.model';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-book-form',
-  templateUrl: './book/book-form/book-form.component'
+  templateUrl: './book-form.component.html',
+  imports: [FormsModule, CommonModule],
+  standalone: true
 })
 export class BookFormComponent {
   @Output() bookAdded = new EventEmitter<Book>();
@@ -16,8 +20,13 @@ export class BookFormComponent {
   };
 
   onSubmit(): void {
-    // Emit a new book without id (id will be assigned in service)
-    this.bookAdded.emit({ ...this.book });
+    if (this.book.title && this.book.author) {
+      this.bookAdded.emit({ ...this.book });
+      this.resetForm();
+    }
+  }
+
+  private resetForm(): void {
     this.book = {
       id: 0,
       title: '',
