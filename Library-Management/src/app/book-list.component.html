@@ -1,6 +1,27 @@
-<ul>
-  <li *ngFor="let book of books">
-    {{ book.title }} by {{ book.author }} ({{ book.year }})
-    <button (click)="onDelete(book.id)">Delete</button>
-  </li>
-</ul>
+<div class="book-list">
+  <div *ngIf="books.length === 0" class="empty-state">
+    <i class="fas fa-book-open"></i>
+    <p>No books found. Try a different search or add a new book.</p>
+  </div>
+
+  <div *ngFor="let book of books" class="book-card">
+    <div class="book-content">
+      <h3 class="book-title">{{ book.title }}</h3>
+      <p class="book-author">by {{ book.author }}</p>
+      <div class="book-details">
+        <span class="book-year">{{ book.year }}</span>
+        <span class="book-category">{{ getCategoryName(book.category) }}</span>
+        <span class="book-isbn">ISBN: {{ book.isbn }}</span>
+      </div>
+    </div>
+    
+    <div class="book-actions">
+      <button (click)="onEdit(book, $event)" class="btn-edit" title="Edit Book">
+        <i class="fas fa-edit"></i>
+      </button>
+      <button (click)="onDelete(book.id, $event)" class="btn-delete" title="Delete Book">
+        <i class="fas fa-trash"></i>
+      </button>
+    </div>
+  </div>
+</div>
