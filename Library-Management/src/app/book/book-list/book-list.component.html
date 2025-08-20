@@ -1,0 +1,6 @@
+<ul>
+  <li *ngFor="let book of books">
+    {{ book.title }} by {{ book.author }} ({{ book.year }})
+    <button (click)="onDelete(book.id)">Delete</button>
+  </li>
+</ul>
